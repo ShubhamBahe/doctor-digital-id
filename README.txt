@@ -7,6 +7,10 @@ FILES
   config.js    <-- EDIT THIS ONE: doctor name, phone, WhatsApp, clinic, map link, social links, hours
   images/      put doctor.jpg here (the doctor's photo)
 
+MOBILE
+  Built mobile-first. On phones, a Call / WhatsApp / Book bar slides up after the first screen.
+  Theme colours are the variables at the top of style.css (--teal-* and --coral).
+
 HOW TO TRY IT
   Double-click index.html. It opens in your browser. That's it.
 

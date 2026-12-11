@@ -2,15 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1f6f8b" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#08363c" />
     <title>Doctor | Digital ID</title>
 
     <script>document.documentElement.classList.add("js");</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -43,17 +44,17 @@
           <p class="bio" id="docBio"></p>
 
           <div class="action-buttons">
-            <a href="#" class="action-btn save-btn" id="callBtn"><i class="fa-solid fa-phone"></i> Call Now</a>
-            <a href="#" class="action-btn location-btn" id="mapBtn" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-location-dot"></i> Get Location</a>
             <a href="#book" class="action-btn book-jump"><i class="fa-solid fa-calendar-check"></i> Book Appointment</a>
+            <a href="#" class="action-btn save-btn" id="callBtn"><i class="fa-solid fa-phone"></i> Call Now</a>
+            <a href="#" class="action-btn location-btn" id="mapBtn" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-location-dot"></i> Location</a>
             <a href="#feedback" class="action-btn feedback-jump"><i class="fa-solid fa-star"></i> Give Feedback</a>
           </div>
+
+          <div class="info-boxes" id="stats"></div>
         </section>
 
-        <div class="line"></div>
-
-        <!-- ================= BOOK APPOINTMENT ================= -->
-        <section class="block reveal" id="book" aria-labelledby="bookTitle">
+                <!-- ================= BOOK APPOINTMENT ================= -->
+        <section class="block" id="book" aria-labelledby="bookTitle">
           <h2 class="block__title" id="bookTitle"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Book Appointment</h2>
           <p class="hint">Choose a date and a free time slot, then send the request on WhatsApp. The doctor confirms it there. Greyed-out times are not available.</p>
 
@@ -77,7 +78,7 @@
         </section>
 
         <!-- ================= CLINIC ================= -->
-        <section class="block reveal" aria-labelledby="clinicTitle">
+        <section class="block" aria-labelledby="clinicTitle">
           <h2 class="block__title" id="clinicTitle"><i class="fa-solid fa-hospital" aria-hidden="true"></i> Clinic</h2>
           <div class="clinic">
             <div class="clinic__icon"><i class="fa-solid fa-location-dot"></i></div>
@@ -91,7 +92,7 @@
         </section>
 
         <!-- ================= SAVE AND SHARE ================= -->
-        <section class="block reveal" aria-labelledby="toolsTitle">
+        <section class="block" aria-labelledby="toolsTitle">
           <h2 class="block__title" id="toolsTitle"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Save and Share</h2>
           <div class="tiles" id="tools">
             <button type="button" class="tile tile--tool" data-action="save"><span class="tile__icon"><i class="fa-solid fa-address-book"></i></span><span class="tile__label">Save contact</span></button>
@@ -102,16 +103,15 @@
         </section>
 
         <!-- ================= ABOUT ================= -->
-        <section class="about-me reveal">
+        <section class="about-me">
           <h3 class="block__title"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i> <span id="aboutTitle">About Doctor</span></h3>
           <p id="aboutText"></p>
         </section>
 
-        <div class="info-boxes reveal" id="stats"></div>
       </article>
 
       <!-- ================= FEEDBACK ================= -->
-      <section class="card feedback-section reveal" id="feedback">
+      <section class="card feedback-section" id="feedback">
         <div class="feedback-heading">
           <h2 id="fbTitle">Share Your Experience</h2>
           <p id="fbSub"></p>
@@ -167,7 +167,7 @@
       </section>
 
       <!-- ================= SOCIAL MEDIA (bottom) ================= -->
-      <footer class="card social-card reveal" aria-labelledby="socialTitle">
+      <footer class="card social-card" aria-labelledby="socialTitle">
         <h2 class="block__title" id="socialTitle"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Follow &amp; Connect</h2>
         <div class="tiles tiles--social" id="socialTiles"></div>
         <p class="copyright" id="copyright"></p>
@@ -175,6 +175,12 @@
     </main>
 
     <button class="to-top" id="toTop" type="button" aria-label="Back to top"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
+
+    <nav class="dock" id="dock" aria-label="Quick actions">
+      <a class="dock__btn" id="dockCall" href="#"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>Call</span></a>
+      <a class="dock__btn" id="dockWa" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+      <a class="dock__btn dock__btn--primary" href="#book"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>Book visit</span></a>
+    </nav>
 
     <!-- Popup (QR + booking) -->
     <div class="qmodal" id="qmodal" hidden>

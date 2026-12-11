@@ -70,13 +70,16 @@
     $("callBtn").href = "tel:" + (C.phone || "");
     $("mapBtn").href = C.mapUrl || "#";
     $("mapBtn2").href = C.mapUrl || "#";
+    $("dockCall").href = "tel:" + (C.phone || "");
+    if (C.whatsapp) $("dockWa").href = "https://wa.me/" + digits(C.whatsapp) + "?text=" + encodeURIComponent(C.waMessage || "");
+    else $("dockWa").remove();
     $("copyright").textContent = "© " + new Date().getFullYear() + " " + (C.name || "") + " · Digital ID";
 
     // photo with fallback avatar
     var img = $("profileImage");
     var avatar = "data:image/svg+xml;utf8," + encodeURIComponent(
-      "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' fill='#e6f3f8'/>" +
-      "<circle cx='100' cy='78' r='36' fill='#5ab0cc'/><path d='M30 200c0-44 31-70 70-70s70 26 70 70z' fill='#5ab0cc'/></svg>");
+      "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' fill='#dff3ef'/>" +
+      "<circle cx='100' cy='78' r='36' fill='#1ba39c'/><path d='M30 200c0-44 31-70 70-70s70 26 70 70z' fill='#1ba39c'/></svg>");
     img.onerror = function () { img.onerror = null; img.src = avatar; };
     img.src = C.photo || avatar;
 
@@ -401,12 +404,13 @@
 
   // ================= SCROLL EFFECTS =================
   (function () {
-    var bar = $("scrollProgress"), top = $("toTop"), root = document.documentElement, tick = false;
+    var bar = $("scrollProgress"), top = $("toTop"), dock = $("dock"), root = document.documentElement, tick = false;
     var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     function upd() {
       var max = root.scrollHeight - root.clientHeight, y = window.pageYOffset || 0;
       bar.style.transform = "scaleX(" + (max > 0 ? Math.min(y / max, 1) : 0) + ")";
       top.classList.toggle("is-show", y > 480);
+      dock.classList.toggle("is-show", y > 420);
       tick = false;
     }
     window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
