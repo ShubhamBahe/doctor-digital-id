@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1f6f8b" />
+    <title>Doctor | Digital ID</title>
+
+    <script>document.documentElement.classList.add("js");</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <main class="page">
+      <!-- ================= DIGITAL ID CARD ================= -->
+      <article class="card">
+        <header class="hero">
+          <svg class="hero__art" viewBox="0 0 440 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle class="orb orb--1" cx="385" cy="40" r="72" />
+            <circle class="orb orb--2" cx="36" cy="175" r="52" />
+            <path class="route" d="M-10 120 L120 120 L140 120 L155 80 L175 160 L195 100 L210 120 L450 120" />
+          </svg>
+          <div class="top">
+            <div class="brand-logo" id="brandLogo"><i class="fa-solid fa-heart-pulse"></i></div>
+            <p id="badge">Digital ID</p>
+          </div>
+        </header>
+
+        <section class="identity">
+          <div class="profile"><img id="profileImage" alt="Doctor photo" /></div>
+
+          <h1 id="docName">Doctor Name</h1>
+          <p class="role" id="docSpecialty">Specialty</p>
+          <p class="degree" id="docTagline"></p>
+          <p class="rating-pill"><i class="fa-solid fa-star"></i> <b id="docRating">4.9</b> <span id="docRatingCount"></span></p>
+          <p class="bio" id="docBio"></p>
+
+          <div class="action-buttons">
+            <a href="#" class="action-btn save-btn" id="callBtn"><i class="fa-solid fa-phone"></i> Call Now</a>
+            <a href="#" class="action-btn location-btn" id="mapBtn" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-location-dot"></i> Get Location</a>
+            <a href="#book" class="action-btn book-jump"><i class="fa-solid fa-calendar-check"></i> Book Appointment</a>
+            <a href="#feedback" class="action-btn feedback-jump"><i class="fa-solid fa-star"></i> Give Feedback</a>
+          </div>
+        </section>
+
+        <div class="line"></div>
+
+        <!-- ================= BOOK APPOINTMENT ================= -->
+        <section class="block reveal" id="book" aria-labelledby="bookTitle">
+          <h2 class="block__title" id="bookTitle"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Book Appointment</h2>
+          <p class="hint">Choose a date and a free time slot, then send the request on WhatsApp. The doctor confirms it there. Greyed-out times are not available.</p>
+
+          <div id="myBookings"></div>
+
+          <div class="dates" id="dates" role="listbox" aria-label="Select date"></div>
+
+          <div class="legend">
+            <span><i class="dot dot-free"></i>Available</span>
+            <span><i class="dot dot-sel"></i>Selected</span>
+            <span><i class="dot dot-booked"></i>Booked / Past</span>
+          </div>
+
+          <div id="slots"></div>
+
+          <button class="submit-review book-btn" id="bookBtn" type="button" disabled>
+            <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+            <span>Select a date &amp; time</span>
+          </button>
+          <p class="cancel-help"><button type="button" class="link-btn" id="cancelLookup">Need to cancel? Use your Booking ID</button></p>
+        </section>
+
+        <!-- ================= CLINIC ================= -->
+        <section class="block reveal" aria-labelledby="clinicTitle">
+          <h2 class="block__title" id="clinicTitle"><i class="fa-solid fa-hospital" aria-hidden="true"></i> Clinic</h2>
+          <div class="clinic">
+            <div class="clinic__icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="clinic__text">
+              <strong id="clinicName"></strong>
+              <span id="clinicAddress"></span>
+              <span class="clinic__hours"><i class="fa-regular fa-clock"></i> <span id="clinicHours"></span></span>
+            </div>
+          </div>
+          <a class="map-link" id="mapBtn2" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-diamond-turn-right"></i> Open in Google Maps</a>
+        </section>
+
+        <!-- ================= SAVE AND SHARE ================= -->
+        <section class="block reveal" aria-labelledby="toolsTitle">
+          <h2 class="block__title" id="toolsTitle"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Save and Share</h2>
+          <div class="tiles" id="tools">
+            <button type="button" class="tile tile--tool" data-action="save"><span class="tile__icon"><i class="fa-solid fa-address-book"></i></span><span class="tile__label">Save contact</span></button>
+            <button type="button" class="tile tile--tool" data-action="share"><span class="tile__icon"><i class="fa-solid fa-share-nodes"></i></span><span class="tile__label">Share card</span></button>
+            <button type="button" class="tile tile--tool" data-action="copy"><span class="tile__icon"><i class="fa-solid fa-link"></i></span><span class="tile__label">Copy link</span></button>
+            <button type="button" class="tile tile--tool" data-action="qr"><span class="tile__icon"><i class="fa-solid fa-qrcode"></i></span><span class="tile__label">QR code</span></button>
+          </div>
+        </section>
+
+        <!-- ================= ABOUT ================= -->
+        <section class="about-me reveal">
+          <h3 class="block__title"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i> <span id="aboutTitle">About Doctor</span></h3>
+          <p id="aboutText"></p>
+        </section>
+
+        <div class="info-boxes reveal" id="stats"></div>
+      </article>
+
+      <!-- ================= FEEDBACK ================= -->
+      <section class="card feedback-section reveal" id="feedback">
+        <div class="feedback-heading">
+          <h2 id="fbTitle">Share Your Experience</h2>
+          <p id="fbSub"></p>
+        </div>
+
+        <form id="feedbackForm">
+          <div class="rating-label">How was your experience?</div>
+          <div class="star-rating" role="radiogroup" aria-label="Rate your experience">
+            <button type="button" class="star" data-rating="1" aria-label="1 star">★</button>
+            <button type="button" class="star" data-rating="2" aria-label="2 stars">★</button>
+            <button type="button" class="star" data-rating="3" aria-label="3 stars">★</button>
+            <button type="button" class="star" data-rating="4" aria-label="4 stars">★</button>
+            <button type="button" class="star" data-rating="5" aria-label="5 stars">★</button>
+          </div>
+          <p id="ratingHint" class="rating-hint">Tap a star to rate</p>
+
+          <div class="suggestion-group">
+            <div class="rating-label">What did you like?</div>
+            <div class="suggestion-chips">
+              <label class="suggestion-chip"><input type="checkbox" name="positive" value="caring and polite behaviour" /><span>😊 Caring &amp; polite</span></label>
+              <label class="suggestion-chip"><input type="checkbox" name="positive" value="clear explanation of my condition" /><span>🩺 Clear explanation</span></label>
+              <label class="suggestion-chip"><input type="checkbox" name="positive" value="short waiting time" /><span>⏱️ Short waiting</span></label>
+              <label class="suggestion-chip"><input type="checkbox" name="positive" value="accurate diagnosis and treatment" /><span>✅ Accurate diagnosis</span></label>
+              <label class="suggestion-chip"><input type="checkbox" name="positive" value="clean and comfortable clinic" /><span>🏥 Clean clinic</span></label>
+              <label class="suggestion-chip"><input type="checkbox" name="positive" value="easy online booking" /><span>📅 Easy booking</span></label>
+            </div>
+          </div>
+
+          <div class="suggestion-group">
+            <div class="rating-label">What could we improve? <span class="optional">(optional)</span></div>
+            <div class="suggestion-chips">
+              <label class="suggestion-chip improvement"><input type="checkbox" name="improvement" value="shorter waiting time" /><span>⏳ Waiting time</span></label>
+              <label class="suggestion-chip improvement"><input type="checkbox" name="improvement" value="more appointment slots" /><span>🗓️ More slots</span></label>
+              <label class="suggestion-chip improvement"><input type="checkbox" name="improvement" value="more detailed guidance" /><span>📋 More details</span></label>
+              <label class="suggestion-chip improvement"><input type="checkbox" name="improvement" value="more affordable fees" /><span>🏷️ Fees</span></label>
+            </div>
+          </div>
+
+          <label class="review-label" for="reviewText">Your review</label>
+          <textarea id="reviewText" rows="4" maxlength="600" placeholder="Select suggestions above to build your review, or write your own..." required></textarea>
+
+          <label class="review-label" for="reviewerName">Your name <span class="optional">(optional)</span></label>
+          <input id="reviewerName" type="text" maxlength="60" placeholder="Enter your name" />
+
+          <button class="submit-review" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Submit Feedback</button>
+          <p id="feedbackStatus" class="feedback-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="recent-feedback">
+          <div class="recent-heading"><h3>Recent Feedback</h3><span class="local-note">Saved on this device</span></div>
+          <div id="reviewList" class="review-list"><p class="empty-reviews">Your feedback will appear here after submission.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= SOCIAL MEDIA (bottom) ================= -->
+      <footer class="card social-card reveal" aria-labelledby="socialTitle">
+        <h2 class="block__title" id="socialTitle"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Follow &amp; Connect</h2>
+        <div class="tiles tiles--social" id="socialTiles"></div>
+        <p class="copyright" id="copyright"></p>
+      </footer>
+    </main>
+
+    <button class="to-top" id="toTop" type="button" aria-label="Back to top"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
+
+    <!-- Popup (QR + booking) -->
+    <div class="qmodal" id="qmodal" hidden>
+      <div class="qmodal__box" role="dialog" aria-modal="true" aria-labelledby="qmodalTitle">
+        <button type="button" class="qmodal__close" id="qmodalClose" aria-label="Close">&times;</button>
+        <h3 id="qmodalTitle"></h3>
+        <div id="qmodalBody"></div>
+      </div>
+    </div>
+    <div class="qtoast" id="qtoast" role="status" aria-live="polite"></div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
